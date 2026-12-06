@@ -1,0 +1,5399 @@
+
+/* ==========================================
+   MYANMAR FONTS
+========================================== */
+
+@font-face {
+    font-family: 'Noto Serif Myanmar';
+    src: url('../font/Noto_Serif_Myanmar/NotoSerifMyanmar-Regular.ttf')
+         format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto Serif Myanmar';
+    src: url('../font/Noto_Serif_Myanmar/NotoSerifMyanmar-Bold.ttf')
+         format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto Sans Myanmar';
+    src: url('../font/Noto_Sans_Myanmar/static/NotoSansMyanmar-Regular.ttf')
+         format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Noto Sans Myanmar';
+    src: url('../font/Noto_Sans_Myanmar/static/NotoSansMyanmar-Bold.ttf')
+         format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* ==========================================
+   MIN AYEYAR - DESIGN SYSTEM
+========================================== */
+
+:root {
+    --burgundy: #542B32;
+    --burgundy-dark: #3C1D23;
+    --antique-gold: #B99A5B;
+    --warm-cream: #F6EFE3;
+    --dark-wood: #211411;
+    --white: #FFFFFF;
+
+    --site-background: linear-gradient(
+        135deg,
+        #542B32 0%,
+        #3C1D23 55%,
+        #542B32 100%
+    );
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--burgundy);
+    color: var(--warm-cream);
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    line-height: 1.9;
+}
+
+h1, h2, h3, .brand-name {
+    font-family: 'Noto Serif Myanmar', serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select,
+.btn,
+.form-control,
+.form-select {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+}
+
+/* One continuous background for content sections */
+
+main {
+    background: var(--site-background);
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.site-header .navbar {
+    padding: 20px 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 10, 8, 0.85),
+        rgba(20, 10, 8, 0)
+    );
+}
+
+.navbar-brand.brand-name {
+    display: flex;
+    flex-direction: column;
+    color: var(--antique-gold);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.brand-subtitle {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 400;
+    color: var(--warm-cream);
+    margin-top: 4px;
+}
+
+.navbar .nav-link {
+    color: var(--warm-cream);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 11px !important;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--antique-gold);
+}
+
+.nav-reservation-btn {
+    background-color: var(--antique-gold);
+    color: var(--dark-wood);
+    border: 1px solid var(--antique-gold);
+    padding: 11px 17px;
+    font-size: 12px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.nav-reservation-btn:hover {
+    background: transparent;
+    color: var(--antique-gold);
+    border-color: var(--antique-gold);
+}
+
+
+/* ==========================================
+   MOBILE & TABLET NAVBAR FIX
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    /* Keep Navbar Above Hero */
+    .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 2000;
+    }
+
+    /* Navbar Container */
+    .site-header .navbar .container {
+        position: relative;
+    }
+
+    /* Mobile Dropdown Panel */
+    .site-header .navbar-collapse {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+
+        background: #28151B;
+
+        padding: 18px 22px;
+
+        border: 1px solid rgba(185, 154, 91, 0.25);
+        border-radius: 6px;
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+        z-index: 2100;
+    }
+
+    /* Allow Scrolling When Menu Is Tall */
+    .site-header .navbar-collapse.show {
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+    }
+
+    /* Navigation List */
+    .site-header .navbar-collapse .navbar-nav {
+        align-items: stretch !important;
+    }
+
+    /* Menu Links */
+    .site-header .navbar-collapse .nav-link {
+        display: block;
+
+        color: var(--warm-cream);
+
+        font-size: 14px;
+        padding: 12px 8px !important;
+
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Active & Hover */
+    .site-header .navbar-collapse .nav-link:hover,
+    .site-header .navbar-collapse .nav-link.active {
+        color: var(--antique-gold);
+    }
+
+    /* Reservation Button */
+    .site-header .navbar-collapse .nav-reservation-btn {
+        display: block;
+        width: 100%;
+
+        margin-top: 15px;
+        padding: 14px 18px;
+
+        text-align: center;
+    }
+
+}
+
+/* ========================================== */
+
+/* ==========================================
+   CINEMATIC HERO
+========================================== */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    height: auto;
+    min-height: 80vh;
+    min-height: 80svh;
+
+    overflow: hidden;
+    background-color: var(--dark-wood);
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 9, 7, 0.94) 0%,
+        rgba(20, 9, 7, 0.75) 36%,
+        rgba(20, 9, 7, 0.15) 75%,
+        rgba(20, 9, 7, 0.05) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 160px;
+    padding-bottom: 110px;
+}
+
+.hero-text {
+    max-width: 660px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    color: var(--antique-gold);
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    color: var(--warm-cream);
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(30px, 3.6vw, 54px);
+    font-weight: 700;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    color: #E8DCD0;
+    font-size: 15px;
+    line-height: 2.2;
+    max-width: 520px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-gold,
+.btn-reserve {
+    padding: 13px 24px;
+    font-size: 13px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.btn-gold {
+    background: var(--antique-gold);
+    color: var(--dark-wood);
+    border: 1px solid var(--antique-gold);
+}
+
+.btn-gold:hover {
+    background: #D4B77B;
+    color: var(--dark-wood);
+}
+
+.btn-reserve {
+    background: transparent;
+    color: var(--warm-cream);
+    border: 1px solid rgba(246, 239, 227, 0.7);
+}
+
+.btn-reserve:hover {
+    background: var(--warm-cream);
+    color: var(--dark-wood);
+}
+
+
+/* ==========================================
+   OUR STORY - CINEMATIC FADE LAYOUT
+========================================== */
+
+.welcome-section {
+    --story-bg: #47232B;
+
+    width: 100%;
+    background: var(--story-bg);
+    overflow: hidden;
+}
+
+/* MAIN LAYOUT */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 480px;
+
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ==========================================
+   LEFT IMAGE
+========================================== */
+
+.story-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    height: 480px;
+
+    overflow: hidden;
+}
+
+
+.story-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.88) contrast(1.03)
+            saturate(0.92);
+}
+
+
+/* IMAGE FADE INTO BACKGROUND */
+
+
+.story-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 9, 7, 0.42) 0%,
+            transparent 28%
+        ),
+        linear-gradient(
+            90deg,
+            transparent 50%,
+            rgba(71, 35, 43, 0.35) 70%,
+            rgba(71, 35, 43, 0.85) 90%,
+            #47232B 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   RIGHT CONTENT
+========================================== */
+
+.story-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 45px 65px 45px 15px;
+}
+
+/* EYEBROW */
+
+.story-eyebrow {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: var(--antique-gold);
+
+    margin-bottom: 12px;
+}
+
+/* TITLE */
+
+.story-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.7;
+
+    color: var(--warm-cream);
+
+    margin-bottom: 15px;
+}
+
+/* DECORATIVE DIVIDER */
+
+.story-divider {
+    width: 65px;
+    height: 2px;
+
+    background: var(--antique-gold);
+
+    margin-bottom: 22px;
+}
+
+/* DESCRIPTION */
+
+.story-description {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+
+    font-size: 14px;
+    line-height: 2.2;
+
+    color: #E6D8CC;
+
+    max-width: 480px;
+    margin-bottom: 24px;
+}
+
+/* BUTTON */
+
+.story-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 0;
+
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+
+    color: var(--antique-gold);
+
+    border-bottom: 1px solid var(--antique-gold);
+
+    transition:
+        color 0.3s ease,
+        gap 0.3s ease;
+}
+
+.story-button:hover {
+    color: var(--warm-cream);
+    gap: 18px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .story-layout {
+        grid-template-columns: 55% 45%;
+        min-height: 400px;
+    }
+
+    .story-image-wrapper {
+        height: 400px;
+    }
+
+    .story-content {
+        padding: 30px 25px 30px 5px;
+    }
+
+    .story-title {
+        font-size: 28px;
+    }
+
+    .story-description {
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    .story-layout {
+        display: flex;
+        flex-direction: column;
+
+        min-height: auto;
+    }
+
+    .story-image-wrapper {
+        width: 100%;
+        height: 300px;
+    }
+
+    /* Fade image downward on mobile */
+
+    .story-image-wrapper::after {
+        background: linear-gradient(
+            180deg,
+            rgba(20, 9, 7, 0.38) 0%,
+            transparent 25%,
+            rgba(71, 35, 43, 0.45) 75%,
+            #47232B 100%
+        );
+    }
+
+    .story-content {
+        width: 100%;
+
+        padding: 15px 25px 45px;
+    }
+
+    .story-eyebrow {
+        font-size: 10px;
+    }
+
+    .story-title {
+        font-size: 28px;
+    }
+
+    .story-description {
+        font-size: 13px;
+        line-height: 2.1;
+    }
+
+    .story-button {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+
+    .story-image-wrapper {
+        height: 250px;
+    }
+
+    .story-content {
+        padding: 10px 20px 35px;
+    }
+
+    .story-title {
+        font-size: 25px;
+    }
+}
+
+
+/* ==========================================*/
+
+
+
+/* ==========================================
+   SIGNATURE DISHES
+========================================== */
+
+.signature-section {
+    position: relative;
+    background: transparent;
+    padding: 55px 0 50px;
+    overflow: hidden;
+}
+
+.signature-heading {
+    margin-bottom: 30px;
+}
+
+.signature-eyebrow {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--antique-gold);
+    margin-bottom: 8px;
+}
+
+.signature-title {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--warm-cream);
+    margin-bottom: 0;
+}
+
+/* Food Cards */
+
+.dish-card {
+    height: 100%;
+    background: var(--warm-cream);
+    border: 1px solid var(--antique-gold);
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.dish-image-wrapper {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+}
+
+.dish-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.dish-card:hover .dish-image {
+    transform: scale(1.05);
+}
+
+.dish-info {
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.dish-info h3 {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--burgundy);
+    margin: 0;
+}
+
+/* View Menu Button */
+
+.signature-footer {
+    margin-top: 30px;
+}
+
+.signature-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 11px 24px;
+    color: var(--antique-gold);
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.signature-menu-btn:hover {
+    background: var(--antique-gold);
+    color: var(--dark-wood);
+}
+
+/* ==========================================*/
+
+
+/* ==========================================
+   SECTION 4 - DINING EXPERIENCE
+========================================== */
+
+.experience-section {
+    --experience-bg: #47232B;
+
+    width: 100%;
+    background: var(--experience-bg);
+    overflow: hidden;
+}
+
+.experience-layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 480px;
+    margin: 0 auto;
+}
+
+/* LEFT CONTENT */
+
+.experience-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 45px 20px 45px clamp(35px, 6vw, 110px);
+}
+
+.experience-eyebrow {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--antique-gold);
+    margin-bottom: 12px;
+}
+
+.experience-title {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(26px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.8;
+    color: var(--warm-cream);
+    margin-bottom: 15px;
+}
+
+.experience-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--antique-gold);
+    margin-bottom: 22px;
+}
+
+.experience-description {
+    max-width: 490px;
+    font-size: 14px;
+    line-height: 2.2;
+    color: #E6D8CC;
+    margin-bottom: 28px;
+}
+
+/* FEATURE ITEMS */
+
+.experience-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.experience-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    flex: 1 1 125px;
+    max-width: 155px;
+}
+
+.experience-feature i {
+    color: var(--antique-gold);
+    font-size: 26px;
+}
+
+.experience-feature span {
+    color: var(--warm-cream);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RIGHT IMAGE */
+
+.experience-image-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    overflow: hidden;
+}
+
+.experience-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.88) contrast(1.03)
+            saturate(0.92);
+}
+
+/* IMAGE FADES TOWARD LEFT CONTENT */
+
+.experience-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #47232B 0%,
+            rgba(71, 35, 43, 0.85) 12%,
+            rgba(71, 35, 43, 0.35) 30%,
+            transparent 50%
+        );
+
+    pointer-events: none;
+}
+
+/* TABLET */
+
+@media (max-width: 991.98px) {
+
+    .experience-layout {
+        grid-template-columns: 48% 52%;
+        min-height: 400px;
+    }
+
+    .experience-content {
+        padding: 35px 15px 35px 30px;
+    }
+
+    .experience-title {
+        font-size: 28px;
+    }
+
+    .experience-description {
+        font-size: 13px;
+    }
+
+    .experience-image-wrapper,
+    .experience-image {
+        min-height: 400px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767.98px) {
+
+    .experience-layout {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .experience-content {
+        width: 100%;
+        padding: 40px 25px 20px;
+    }
+
+    .experience-title {
+        font-size: 28px;
+    }
+
+    .experience-features {
+        gap: 12px;
+    }
+
+    .experience-feature {
+        flex: 1 1 90px;
+    }
+
+    .experience-image-wrapper {
+        width: 100%;
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .experience-image {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .experience-image-wrapper::after {
+        background: linear-gradient(
+            180deg,
+            #47232B 0%,
+            rgba(71, 35, 43, 0.5) 25%,
+            transparent 60%
+        );
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 375px) {
+
+    .experience-content {
+        padding: 35px 20px 20px;
+    }
+
+    .experience-image-wrapper {
+        height: 250px;
+        min-height: 250px;
+    }
+
+    .experience-feature span {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================*/
+
+
+
+
+/* ==========================================
+   SECTION 5 - RESERVATION PREVIEW
+========================================== */
+
+.reservation-cta-section {
+    width: 100%;
+    padding: 45px 0;
+    background: #47232B;
+}
+
+/* Remove previous image and blur overlays */
+
+.reservation-cta-section::before,
+.reservation-cta-section::after {
+    content: none;
+}
+
+.reservation-cta-content {
+    text-align: center;
+}
+
+/* Heading */
+
+.reservation-eyebrow {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--antique-gold);
+    margin-bottom: 8px;
+}
+
+.reservation-title {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--warm-cream);
+    margin-bottom: 8px;
+}
+
+.reservation-description {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #E6D8CC;
+    margin-bottom: 25px;
+}
+
+/* Cream Preview Box */
+
+.booking-preview-box {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 16px;
+    background: var(--warm-cream);
+    border-radius: 12px;
+}
+
+/* Three Fields */
+
+.booking-preview-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.booking-preview-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding: 5px 12px;
+    text-align: left;
+}
+
+.booking-preview-item span {
+    color: var(--burgundy);
+    font-size: 13px;
+}
+
+.booking-preview-item i {
+    color: #9B763C;
+    font-size: 20px;
+}
+
+/* Booking Page Link */
+
+.booking-preview-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 18px;
+
+    background: var(--burgundy);
+    color: var(--warm-cream);
+
+    border-radius: 7px;
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background 0.3s ease;
+}
+
+.booking-preview-button:hover {
+    background: var(--burgundy-dark);
+    color: var(--warm-cream);
+}
+
+.booking-preview-button:focus-visible {
+    outline: 2px solid var(--antique-gold);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .reservation-cta-section {
+        padding: 40px 0;
+    }
+
+    .booking-preview-item {
+        padding: 5px 8px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    .reservation-cta-section {
+        padding: 35px 0;
+    }
+
+    .reservation-title {
+        font-size: 27px;
+    }
+
+    .reservation-description {
+        font-size: 13px;
+    }
+
+    .booking-preview-box {
+        padding: 12px;
+    }
+
+    .booking-preview-fields {
+        gap: 4px;
+    }
+
+    .booking-preview-item {
+        padding: 5px 3px;
+    }
+
+    .booking-preview-item span {
+        font-size: 12px;
+    }
+
+    .booking-preview-item i {
+        font-size: 18px;
+    }
+
+    .booking-preview-button {
+        font-size: 12px;
+        min-height: 46px;
+    }
+}
+
+
+/* ========================================== */
+
+
+
+/* ==========================================
+   FOOTER - PREMIUM HERITAGE DESIGN
+========================================== */
+
+.site-footer {
+    width: 100%;
+    background: #47232B;
+    color: var(--warm-cream);
+
+    border-top: 1px solid rgba(185, 154, 91, 0.45);
+
+    padding: 38px 0 15px;
+}
+
+/* ==========================================
+   FOUR COLUMN LAYOUT
+========================================== */
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns:
+        1.3fr 1.5fr 1.2fr 1fr;
+
+    align-items: center;
+    gap: 0;
+}
+
+.footer-column {
+    height: 100%;
+    min-width: 0;
+    padding: 10px 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* VERTICAL DIVIDERS */
+
+.footer-column + .footer-column {
+    border-left: 1px solid rgba(
+        246, 239, 227, 0.3
+    );
+}
+
+/* ==========================================
+   BRAND
+========================================== */
+
+.footer-brand-column {
+    padding-left: 0;
+}
+
+.footer-brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--antique-gold);
+    font-size: 45px;
+}
+
+.footer-brand {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: var(--warm-cream);
+    margin: 0 0 5px;
+}
+
+.footer-brand-en {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: #D8C6B3;
+}
+
+/* ==========================================
+   CONTACT & OPENING HOURS
+========================================== */
+
+.footer-contact,
+.footer-hours {
+    gap: 12px;
+}
+
+.footer-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    font-size: 12px;
+    line-height: 1.9;
+
+    color: var(--warm-cream);
+}
+
+.footer-info-item i {
+    flex-shrink: 0;
+    width: 20px;
+
+    margin-top: 4px;
+
+    color: var(--antique-gold);
+    font-size: 17px;
+}
+
+.footer-info-item span {
+    overflow-wrap: anywhere;
+}
+
+.footer-demo-note {
+    display: block;
+    font-size: 10px;
+    color: #C5AFA3;
+}
+
+/* ==========================================
+   SOCIAL MEDIA
+========================================== */
+
+.footer-social {
+    align-items: center;
+    text-align: center;
+    padding-right: 0;
+}
+
+.footer-social-title {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--warm-cream);
+    margin-bottom: 15px;
+}
+
+.footer-social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--antique-gold);
+
+    font-size: 16px;
+    cursor: default;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* SOCIAL ICON HOVER EFFECT */
+
+.social-icon:hover {
+    background-color: var(--antique-gold);
+    color: var(--burgundy-dark);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 5px 15px
+        rgba(185, 154, 91, 0.3);
+}
+
+/* ==========================================
+   COPYRIGHT
+========================================== */
+
+.footer-bottom {
+    margin-top: 30px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(
+        246, 239, 227, 0.12
+    );
+
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+
+    color: #B8A397;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .footer-main {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        row-gap: 25px;
+    }
+
+    .footer-column {
+        padding: 10px 20px;
+    }
+
+    .footer-column + .footer-column {
+        border-left: 0;
+    }
+
+    .footer-column:nth-child(even) {
+        border-left: 1px solid rgba(
+            246, 239, 227, 0.25
+        );
+    }
+
+    .footer-social {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer-social-icons {
+        justify-content: flex-start;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    .site-footer {
+        padding: 30px 0 15px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+
+    .footer-column {
+        padding: 0 0 18px;
+
+        border-left: 0 !important;
+
+        border-bottom: 1px solid rgba(
+            246, 239, 227, 0.18
+        );
+    }
+
+    .footer-column:last-child {
+        border-bottom: 0;
+    }
+
+    .footer-brand {
+        font-size: 22px;
+    }
+
+    .footer-logo {
+        font-size: 38px;
+    }
+
+    .footer-social {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer-social-icons {
+        justify-content: flex-start;
+    }
+
+    .footer-bottom {
+        margin-top: 20px;
+    }
+}
+
+
+/* ==========================================*/
+
+
+
+/* ==========================================
+   ABOUT PAGE - MIN AYEYAR
+========================================== */
+
+.about-page {
+    --about-bg: #47232B;
+
+    width: 100%;
+    background: var(--about-bg);
+    color: var(--warm-cream);
+    overflow: hidden;
+}
+
+/* ==========================================
+   COMMON TYPOGRAPHY
+========================================== */
+
+.about-eyebrow {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    color: var(--antique-gold);
+    margin-bottom: 15px;
+}
+
+.about-gold-line {
+    width: 65px;
+    height: 2px;
+
+    background: var(--antique-gold);
+    margin: 20px 0 25px;
+}
+
+/* ==========================================
+   SECTION 1 - ABOUT HERO
+========================================== */
+
+.about-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 490px;
+
+    overflow: hidden;
+    background: var(--about-bg);
+}
+
+/* HERO IMAGE */
+
+.about-hero-image {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 85%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* BURGUNDY GRADIENT */
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        #47232B 0%,
+        rgba(71, 35, 43, 0.98) 20%,
+        rgba(71, 35, 43, 0.90) 35%,
+        rgba(71, 35, 43, 0.35) 60%,
+        rgba(71, 35, 43, 0.05) 100%
+    );
+
+    pointer-events: none;
+}
+
+/* HERO CONTENT */
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding-top: 145px;
+    padding-bottom: 85px;
+}
+
+.about-hero-text {
+    max-width: 610px;
+}
+
+.about-hero-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(32px, 3.8vw, 55px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--warm-cream);
+    margin: 0;
+}
+
+.about-hero-description {
+    max-width: 480px;
+
+    font-size: 15px;
+    line-height: 2.2;
+
+    color: #E6D8CC;
+    margin: 0;
+}
+
+/* ==========================================
+   SECTIONS 2 & 3
+   OUR BEGINNING / FOUNDER'S VISION
+========================================== */
+
+.about-beginning,
+.about-founder {
+    position: relative;
+
+    width: 100%;
+    padding: 55px 0;
+
+    background: var(--about-bg);
+}
+
+.about-founder {
+    border-top: 1px solid rgba(
+        185, 154, 91, 0.12
+    );
+}
+
+/* REMOVE BOOTSTRAP GUTTERS */
+
+.about-beginning .row,
+.about-founder .row {
+    --bs-gutter-x: 0px;
+    --bs-gutter-y: 0px;
+}
+
+/* IMAGE FRAME */
+
+.about-beginning .about-image-frame,
+.about-founder .about-image-frame {
+    position: relative;
+
+    width: 100%;
+    height: 420px;
+
+    overflow: hidden;
+
+    background: var(--about-bg);
+    border-radius: 0;
+}
+
+/* IMAGE */
+
+.about-beginning .about-section-image,
+.about-founder .about-section-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.96) saturate(0.95);
+}
+
+/* FOUNDER IMAGE POSITION */
+
+.about-founder .about-section-image {
+    object-position: center 35%;
+}
+
+/* ==========================================
+   IMAGE FADE TOWARD RIGHT TEXT
+========================================== */
+
+.about-beginning .about-image-frame::after,
+.about-founder .about-image-frame::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent 35%,
+        rgba(71, 35, 43, 0.10) 48%,
+        rgba(71, 35, 43, 0.35) 60%,
+        rgba(71, 35, 43, 0.72) 78%,
+        #47232B 100%
+    );
+}
+
+/* ==========================================
+   TEXT CONTENT
+========================================== */
+
+.about-section-content {
+    position: relative;
+    z-index: 2;
+
+    padding: 20px;
+
+    background: transparent;
+}
+
+.about-section-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(27px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--warm-cream);
+    margin: 0;
+}
+
+.about-section-content p {
+    color: #E6D8CC;
+
+    font-size: 14px;
+    line-height: 2.3;
+
+    margin-bottom: 18px;
+}
+
+/* ESTABLISHED YEAR */
+
+.about-highlight {
+    display: inline-block;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    color: var(--antique-gold);
+
+    border-bottom: 1px solid var(--antique-gold);
+    padding-bottom: 8px;
+}
+
+/* ==========================================
+   FOUNDER QUOTE
+========================================== */
+
+.about-founder-quote {
+    margin: 18px 0 20px;
+
+    padding-left: 18px;
+    border-left: 2px solid var(--antique-gold);
+
+    color: var(--warm-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 17px;
+    line-height: 2.1;
+}
+
+.about-founder-signature {
+    color: var(--antique-gold) !important;
+    font-size: 12px !important;
+}
+
+/* ==========================================
+   DESKTOP - SEAMLESS IMAGE & TEXT
+========================================== */
+
+@media (min-width: 992px) {
+
+    /* Image slightly extends into text side */
+
+    .about-beginning .about-image-frame,
+    .about-founder .about-image-frame {
+        width: calc(100% + 70px);
+        height: 420px;
+    }
+
+    /* Keep image layer behind the text */
+
+    .about-beginning .row > div:first-child,
+    .about-founder .row > div:first-child {
+        position: relative;
+        z-index: 0;
+    }
+
+    .about-beginning .row > div:last-child,
+    .about-founder .row > div:last-child {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Text begins after the faded edge */
+
+    .about-beginning .about-section-content,
+    .about-founder .about-section-content {
+        padding: 25px 10px 25px 80px;
+    }
+
+}
+
+/* ==========================================
+   SECTION 4 - HERITAGE & PHILOSOPHY
+========================================== */
+
+.about-philosophy {
+    width: 100%;
+
+    padding: 65px 0 75px;
+
+    background: var(--about-bg);
+
+    border-top: 1px solid rgba(
+        185, 154, 91, 0.2
+    );
+
+    border-bottom: 1px solid rgba(
+        185, 154, 91, 0.2
+    );
+}
+
+.about-philosophy-heading {
+    margin-bottom: 35px;
+}
+
+.about-philosophy-item {
+    height: 100%;
+
+    padding: 20px 30px;
+
+    text-align: center;
+}
+
+.about-philosophy-item i {
+    display: block;
+
+    color: var(--antique-gold);
+    font-size: 34px;
+
+    margin-bottom: 20px;
+}
+
+.about-philosophy-item h3 {
+    color: var(--warm-cream);
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    margin-bottom: 12px;
+}
+
+.about-philosophy-item p {
+    color: #D8C6B3;
+
+    font-size: 13px;
+    line-height: 2.2;
+
+    margin: 0;
+}
+
+/* DESKTOP PHILOSOPHY DIVIDERS */
+
+@media (min-width: 768px) {
+
+    .about-philosophy .col-md-4 + .col-md-4 {
+        border-left: 1px solid rgba(
+            185, 154, 91, 0.4
+        );
+    }
+
+}
+
+/* ==========================================
+   SECTION 5 - THE ART OF DINING
+========================================== */
+
+.about-dining {
+    width: 100%;
+
+    overflow: hidden;
+    background: var(--about-bg);
+}
+
+.about-dining-layout {
+    display: grid;
+
+    grid-template-columns: 45% 55%;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 440px;
+
+    margin: 0 auto;
+}
+
+/* LEFT CONTENT */
+
+.about-dining-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding:
+        50px
+        20px
+        50px
+        clamp(35px, 6vw, 110px);
+
+    background: var(--about-bg);
+}
+
+.about-dining-content p {
+    max-width: 480px;
+
+    color: #E6D8CC;
+
+    font-size: 14px;
+    line-height: 2.3;
+
+    margin-bottom: 16px;
+}
+
+/* RIGHT IMAGE */
+
+.about-dining-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    min-height: 440px;
+
+    overflow: hidden;
+
+    background: var(--about-bg);
+}
+
+.about-dining-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.90) saturate(0.94);
+}
+
+/* IMAGE FADES TOWARD LEFT TEXT */
+
+.about-dining-image-wrapper::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #47232B 0%,
+        rgba(71, 35, 43, 0.85) 13%,
+        rgba(71, 35, 43, 0.30) 36%,
+        transparent 60%
+    );
+}
+
+/* ==========================================
+   SECTION 6 - ABOUT CTA
+========================================== */
+
+.about-cta {
+    width: 100%;
+
+    padding: 35px 0 55px;
+
+    background: var(--about-bg);
+    text-align: center;
+}
+
+.about-cta-divider {
+    width: 120px;
+    height: 1px;
+
+    background: var(--antique-gold);
+
+    margin: 0 auto 25px;
+}
+
+.about-cta h2 {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    color: var(--warm-cream);
+
+    font-size: clamp(23px, 2.6vw, 32px);
+    line-height: 1.9;
+
+    margin-bottom: 25px;
+}
+
+.about-cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 18px;
+}
+
+.about-cta-menu,
+.about-cta-booking {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 12px 25px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    transition: all 0.3s ease;
+}
+
+/* MENU BUTTON */
+
+.about-cta-menu {
+    background: var(--antique-gold);
+
+    border: 1px solid var(--antique-gold);
+    color: var(--dark-wood);
+}
+
+.about-cta-menu:hover {
+    background: #D4B77B;
+    color: var(--dark-wood);
+}
+
+/* RESERVATION BUTTON */
+
+.about-cta-booking {
+    background: transparent;
+
+    border: 1px solid var(--antique-gold);
+    color: var(--antique-gold);
+}
+
+.about-cta-booking:hover {
+    background: var(--antique-gold);
+    color: var(--dark-wood);
+}
+
+/* ==========================================
+   TABLET - 991px AND BELOW
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    /* ABOUT HERO */
+
+    .about-hero {
+        min-height: 430px;
+    }
+
+    .about-hero-content {
+        padding-top: 140px;
+        padding-bottom: 65px;
+    }
+
+    /* OUR BEGINNING & FOUNDER */
+
+    .about-beginning,
+    .about-founder {
+        padding: 40px 0;
+    }
+
+    .about-beginning .about-image-frame,
+    .about-founder .about-image-frame {
+        width: 100%;
+        height: 340px;
+    }
+
+    /* Fade image downward */
+
+    .about-beginning .about-image-frame::after,
+    .about-founder .about-image-frame::after {
+        background: linear-gradient(
+            180deg,
+            transparent 40%,
+            rgba(71, 35, 43, 0.20) 55%,
+            rgba(71, 35, 43, 0.65) 78%,
+            #47232B 100%
+        );
+    }
+
+    .about-beginning .about-section-content,
+    .about-founder .about-section-content {
+        padding: 25px 0 0;
+    }
+
+    /* ART OF DINING */
+
+    .about-dining-layout {
+        grid-template-columns: 48% 52%;
+        min-height: 390px;
+    }
+
+    .about-dining-content {
+        padding: 35px 15px 35px 30px;
+    }
+
+    .about-dining-image-wrapper {
+        min-height: 390px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE - 767px AND BELOW
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* ABOUT HERO */
+
+    .about-hero {
+        min-height: 470px;
+    }
+
+    .about-hero-image {
+        width: 100%;
+        object-position: 65% center;
+    }
+
+    .about-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(71, 35, 43, 0.98) 0%,
+            rgba(71, 35, 43, 0.90) 40%,
+            rgba(71, 35, 43, 0.50) 100%
+        );
+    }
+
+    .about-hero-content {
+        padding-top: 150px;
+        padding-bottom: 65px;
+    }
+
+    .about-hero-title {
+        font-size: 30px;
+    }
+
+    .about-hero-description {
+        font-size: 13px;
+    }
+
+    /* OUR BEGINNING & FOUNDER */
+
+    .about-beginning,
+    .about-founder {
+        padding: 30px 0;
+    }
+
+    .about-beginning .about-image-frame,
+    .about-founder .about-image-frame {
+        height: 290px;
+    }
+
+    .about-beginning .about-section-content,
+    .about-founder .about-section-content {
+        padding: 22px 0 0;
+    }
+
+    .about-section-title {
+        font-size: 28px;
+    }
+
+    .about-section-content p {
+        font-size: 13px;
+    }
+
+    .about-founder-quote {
+        font-size: 15px;
+        line-height: 2.1;
+    }
+
+    /* PHILOSOPHY */
+
+    .about-philosophy {
+        padding: 45px 0;
+    }
+
+    .about-philosophy-heading {
+        margin-bottom: 15px;
+    }
+
+    .about-philosophy-item {
+        padding: 20px;
+    }
+
+    /* ART OF DINING */
+
+    .about-dining-layout {
+        display: flex;
+        flex-direction: column;
+
+        min-height: auto;
+    }
+
+    .about-dining-content {
+        width: 100%;
+
+        padding: 40px 25px 20px;
+    }
+
+    .about-dining-content p {
+        font-size: 13px;
+    }
+
+    .about-dining-image-wrapper {
+        width: 100%;
+
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .about-dining-image {
+        height: 100%;
+    }
+
+    /* Fade image from top */
+
+    .about-dining-image-wrapper::after {
+        background: linear-gradient(
+            180deg,
+            #47232B 0%,
+            rgba(71, 35, 43, 0.40) 30%,
+            transparent 70%
+        );
+    }
+
+    /* CTA */
+
+    .about-cta {
+        padding: 30px 0 45px;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE - 375px AND BELOW
+========================================== */
+
+@media (max-width: 375px) {
+
+    .about-hero-title {
+        font-size: 26px;
+    }
+
+    .about-section-title {
+        font-size: 25px;
+    }
+
+    .about-dining-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .about-cta-menu,
+    .about-cta-booking {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================*/
+
+
+/* ==========================================*/
+
+/* ==========================================
+   MIN AYEYAR - DINING EXPERIENCE PAGE
+========================================== */
+
+.experience-page {
+    --exp-bg: #47232B;
+    --exp-gold: #B99A5B;
+    --exp-cream: #F6EFE3;
+
+    width: 100%;
+    background: var(--exp-bg);
+    color: var(--exp-cream);
+    overflow: hidden;
+}
+
+/* ==========================================
+   COMMON TYPOGRAPHY
+========================================== */
+
+.exp-eyebrow {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    color: var(--exp-gold);
+    margin-bottom: 14px;
+}
+
+.exp-section-title {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(26px, 2.7vw, 38px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--exp-cream);
+    margin: 0 0 12px;
+}
+
+.exp-divider {
+    width: 55px;
+    height: 2px;
+
+    background: var(--exp-gold);
+    margin: 10px 0 22px;
+}
+
+.exp-description {
+    max-width: 520px;
+
+    color: #E8D9CE;
+    font-size: 14px;
+    line-height: 2.3;
+
+    margin: 0 0 24px;
+}
+
+/* ==========================================
+   SECTION 1 - EXPERIENCE HERO
+========================================== */
+
+.exp-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 440px;
+
+    overflow: hidden;
+    background: var(--exp-bg);
+}
+
+/* Full-width Hero Image */
+
+.exp-hero-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* Burgundy Fade - Text on Left */
+
+.exp-hero-shade {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        #47232B 0%,
+        rgba(71, 35, 43, 0.98) 23%,
+        rgba(71, 35, 43, 0.85) 40%,
+        rgba(71, 35, 43, 0.25) 70%,
+        rgba(71, 35, 43, 0.04) 100%
+    );
+
+    pointer-events: none;
+}
+
+/* Hero Content */
+
+.exp-hero-inner {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding-top: 135px;
+    padding-bottom: 65px;
+}
+
+.exp-hero-copy {
+    max-width: 525px;
+}
+
+.exp-hero-title {
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(32px, 3.5vw, 49px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--exp-cream);
+
+    margin-bottom: 20px;
+}
+
+.exp-hero-description {
+    max-width: 480px;
+
+    color: #EEE0D5;
+    font-size: 15px;
+    line-height: 2.3;
+
+    margin-bottom: 25px;
+}
+
+/* Decorative Gold Ornament */
+
+.exp-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 250px;
+    max-width: 100%;
+
+    color: var(--exp-gold);
+}
+
+.exp-ornament span {
+    flex: 1;
+    height: 1px;
+    background: var(--exp-gold);
+}
+
+.exp-ornament i {
+    font-size: 18px;
+}
+
+/* ==========================================
+   SECTIONS 2, 3, 4 - SHARED SPLIT LAYOUT
+========================================== */
+
+.exp-split {
+    display: grid;
+
+    grid-template-columns: 52% 48%;
+
+    align-items: stretch;
+
+    width: 100%;
+    min-height: 375px;
+
+    background: var(--exp-bg);
+
+    border-top: 1px solid rgba(
+        185, 154, 91, 0.15
+    );
+}
+
+/* Text Left / Image Right */
+
+.exp-split--image-right {
+    grid-template-columns: 48% 52%;
+}
+
+/* ==========================================
+   SPLIT IMAGE
+========================================== */
+
+.exp-photo-panel {
+    position: relative;
+
+    width: 100%;
+    min-height: 375px;
+
+    overflow: hidden;
+    background: #29161C;
+}
+
+.exp-photo {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.97) saturate(0.96);
+}
+
+/* LEFT IMAGE:
+   Fade into Text on the Right */
+
+.exp-split--image-left .exp-photo-panel::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent 48%,
+        rgba(71, 35, 43, 0.35) 65%,
+        rgba(71, 35, 43, 0.80) 86%,
+        #47232B 100%
+    );
+
+    pointer-events: none;
+}
+
+/* RIGHT IMAGE:
+   Fade into Text on the Left */
+
+.exp-split--image-right .exp-photo-panel::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #47232B 0%,
+        rgba(71, 35, 43, 0.80) 14%,
+        rgba(71, 35, 43, 0.35) 35%,
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   SPLIT TEXT CONTENT
+========================================== */
+
+.exp-copy {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding:
+        45px
+        clamp(30px, 5.5vw, 105px);
+
+    background: var(--exp-bg);
+}
+
+/* ==========================================
+   GOLD FEATURE ICONS
+========================================== */
+
+.exp-feature-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 540px;
+
+    margin-top: 10px;
+}
+
+.exp-feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    padding: 4px 12px;
+
+    text-align: center;
+}
+
+.exp-feature-item:not(:last-child) {
+    border-right: 1px solid rgba(
+        185, 154, 91, 0.45
+    );
+}
+
+.exp-feature-item i {
+    color: var(--exp-gold);
+    font-size: 27px;
+}
+
+.exp-feature-item span {
+    color: var(--exp-cream);
+
+    font-size: 12px;
+    line-height: 2;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SECTION 4 - BOOKING BUTTON
+========================================== */
+
+.exp-booking-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 13px 26px;
+
+    background: var(--exp-gold);
+    color: #29161C;
+
+    border: 1px solid var(--exp-gold);
+    border-radius: 4px;
+
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.exp-booking-btn:hover {
+    background: #D4B77B;
+    color: #29161C;
+
+    transform: translateY(-2px);
+}
+
+.exp-booking-btn:focus-visible {
+    outline: 2px solid var(--exp-cream);
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .exp-hero {
+        min-height: 460px;
+    }
+
+    .exp-hero-inner {
+        padding-top: 150px;
+        padding-bottom: 65px;
+    }
+
+    .exp-hero-shade {
+        background: linear-gradient(
+            90deg,
+            rgba(71, 35, 43, 0.98) 0%,
+            rgba(71, 35, 43, 0.88) 45%,
+            rgba(71, 35, 43, 0.30) 100%
+        );
+    }
+
+    /* Stack Image and Content */
+
+    .exp-split,
+    .exp-split--image-right {
+        display: flex;
+        flex-direction: column;
+
+        min-height: auto;
+    }
+
+    .exp-photo-panel {
+        order: 1;
+
+        width: 100%;
+        height: 320px;
+        min-height: 0;
+    }
+
+    .exp-copy {
+        order: 2;
+
+        width: 100%;
+
+        padding: 35px 7% 45px;
+    }
+
+    /* Vertical Fade on Tablet */
+
+    .exp-split--image-left
+    .exp-photo-panel::after,
+
+    .exp-split--image-right
+    .exp-photo-panel::after {
+        background: linear-gradient(
+            180deg,
+            transparent 45%,
+            rgba(71, 35, 43, 0.45) 75%,
+            #47232B 100%
+        );
+    }
+
+    .exp-feature-list {
+        max-width: 560px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    .exp-hero {
+        min-height: 420px;
+    }
+
+    .exp-hero-photo {
+        object-position: 65% center;
+    }
+
+    .exp-hero-shade {
+        background: linear-gradient(
+            90deg,
+            rgba(71, 35, 43, 0.97) 0%,
+            rgba(71, 35, 43, 0.88) 55%,
+            rgba(71, 35, 43, 0.60) 100%
+        );
+    }
+
+    .exp-hero-inner {
+        padding-top: 140px;
+        padding-bottom: 50px;
+    }
+
+    .exp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .exp-hero-title {
+        font-size: 29px;
+        line-height: 1.85;
+    }
+
+    .exp-hero-description {
+        font-size: 13px;
+        line-height: 2.2;
+    }
+
+    .exp-ornament {
+        width: 180px;
+    }
+
+    .exp-photo-panel {
+        height: 245px;
+    }
+
+    .exp-copy {
+        padding: 28px 20px 38px;
+    }
+
+    .exp-section-title {
+        font-size: 27px;
+    }
+
+    .exp-description {
+        font-size: 13px;
+        line-height: 2.3;
+    }
+
+    .exp-feature-item {
+        gap: 9px;
+        padding: 4px 7px;
+    }
+
+    .exp-feature-item i {
+        font-size: 22px;
+    }
+
+    .exp-feature-item span {
+        font-size: 11px;
+    }
+
+    .exp-booking-btn {
+        font-size: 12px;
+        padding: 12px 20px;
+    }
+}
+
+/* ==========================================
+   EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 375px) {
+
+    .exp-hero-title {
+        font-size: 26px;
+    }
+
+    .exp-section-title {
+        font-size: 24px;
+    }
+
+    .exp-feature-item span {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================*/
+
+
+
+/* ==========================================
+   MIN AYEYAR - CONTACT PAGE
+========================================== */
+
+.contact-page {
+    --contact-bg: #47232B;
+    --contact-gold: #B99A5B;
+    --contact-cream: #F6EFE3;
+
+    width: 100%;
+    overflow: hidden;
+
+    background: var(--contact-bg);
+    color: var(--contact-cream);
+}
+
+/* ==========================================
+   COMMON TYPOGRAPHY
+========================================== */
+
+.contact-eyebrow {
+    display: block;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: var(--contact-gold);
+    margin-bottom: 15px;
+}
+
+.contact-gold-line {
+    width: 60px;
+    height: 2px;
+
+    background: var(--contact-gold);
+    margin: 20px 0 25px;
+}
+
+.contact-section-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(27px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--contact-cream);
+    margin: 0;
+}
+
+.contact-section-description {
+    max-width: 520px;
+
+    font-size: 14px;
+    line-height: 2.3;
+
+    color: #E6D8CC;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   SECTION 1 - CONTACT HERO
+========================================== */
+
+.contact-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 460px;
+    width: 100%;
+
+    overflow: hidden;
+    background: var(--contact-bg);
+}
+
+.contact-hero-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* Burgundy Gradient Fade */
+
+.contact-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #47232B 0%,
+        rgba(71, 35, 43, 0.98) 20%,
+        rgba(71, 35, 43, 0.85) 38%,
+        rgba(71, 35, 43, 0.25) 70%,
+        rgba(71, 35, 43, 0.04) 100%
+    );
+}
+
+/* Hero Content */
+
+.contact-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    padding-top: 145px;
+    padding-bottom: 75px;
+}
+
+.contact-hero-text {
+    max-width: 550px;
+}
+
+.contact-hero-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--contact-cream);
+    margin: 0;
+}
+
+.contact-hero-description {
+    max-width: 480px;
+
+    font-size: 15px;
+    line-height: 2.3;
+
+    color: #E8D9CE;
+    margin: 0;
+}
+
+/* ==========================================
+   SECTION 2 - GET IN TOUCH
+========================================== */
+
+.contact-main-section {
+    padding: 75px 0;
+
+    background: var(--contact-bg);
+
+    border-top: 1px solid rgba(
+        185, 154, 91, 0.12
+    );
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info-content {
+    padding: 15px 0;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+}
+
+.contact-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(
+        185, 154, 91, 0.45
+    );
+
+    border-radius: 50%;
+
+    color: var(--contact-gold);
+    font-size: 18px;
+}
+
+.contact-info-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-info-text h3 {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    color: var(--contact-cream);
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.8;
+
+    margin: 0 0 5px;
+}
+
+.contact-info-text p {
+    color: #DCCABD;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MESSAGE FORM CARD
+========================================== */
+
+.contact-form-card {
+    padding: 40px;
+
+    background: rgba(26, 12, 17, 0.28);
+
+    border: 1px solid rgba(
+        185, 154, 91, 0.28
+    );
+
+    border-radius: 6px;
+}
+
+.contact-form-title {
+    font-family: 'Noto Serif Myanmar', serif;
+
+    font-size: clamp(25px, 2.6vw, 34px);
+    font-weight: 700;
+    line-height: 1.8;
+
+    color: var(--contact-cream);
+    margin-bottom: 12px;
+}
+
+.contact-form-description {
+    font-size: 13px;
+    line-height: 2.2;
+
+    color: #D8C6B9;
+    margin-bottom: 28px;
+}
+
+/* LABELS */
+
+.contact-label {
+    display: block;
+
+    color: var(--contact-cream);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    margin-bottom: 9px;
+}
+
+/* INPUTS */
+
+.contact-input {
+    display: block;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 15px;
+
+    color: var(--contact-cream);
+
+    background: rgba(18, 8, 12, 0.30);
+
+    border: 1px solid rgba(
+        246, 239, 227, 0.28
+    );
+
+    border-radius: 3px;
+
+    outline: none;
+
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.contact-input::placeholder {
+    color: #B6A39C;
+    opacity: 1;
+}
+
+.contact-input:focus {
+    border-color: var(--contact-gold);
+
+    box-shadow: 0 0 0 3px rgba(
+        185, 154, 91, 0.13
+    );
+}
+
+/* SELECT */
+
+.contact-select {
+    appearance: auto;
+    cursor: pointer;
+}
+
+.contact-select option {
+    color: #211411;
+    background: #F6EFE3;
+}
+
+/* TEXTAREA */
+
+.contact-textarea {
+    min-height: 155px;
+    resize: vertical;
+}
+
+/* SUBMIT */
+
+.contact-submit-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 14px 25px;
+
+    background: var(--contact-gold);
+
+    border: 1px solid var(--contact-gold);
+    border-radius: 3px;
+
+    color: #211411;
+
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: background-color 0.3s ease;
+}
+
+.contact-submit-btn:not(:disabled):hover {
+    background: #D4B77B;
+}
+
+/* Disabled until Backend is connected */
+
+.contact-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.contact-form-note {
+    color: #BDA9A1;
+
+    font-size: 11px;
+    line-height: 1.9;
+
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+/* ==========================================
+   SECTION 3 - VISIT MIN AYEYAR
+========================================== */
+
+.contact-visit-section {
+    width: 100%;
+
+    background: var(--contact-bg);
+
+    border-top: 1px solid rgba(
+        185, 154, 91, 0.15
+    );
+}
+
+.contact-visit-layout {
+    display: grid;
+
+    grid-template-columns: 52% 48%;
+
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 430px;
+
+    margin: 0 auto;
+}
+
+/* LEFT IMAGE */
+
+.contact-visit-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    min-height: 430px;
+
+    overflow: hidden;
+}
+
+.contact-visit-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: brightness(0.9) saturate(0.95);
+}
+
+/* Fade toward Right Content */
+
+.contact-visit-image-wrapper::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent 40%,
+        rgba(71, 35, 43, 0.25) 60%,
+        rgba(71, 35, 43, 0.75) 85%,
+        #47232B 100%
+    );
+}
+
+/* RIGHT CONTENT */
+
+.contact-visit-content {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 50px clamp(35px, 5vw, 85px);
+
+    background: var(--contact-bg);
+}
+
+.contact-visit-address {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    color: #E6D8CC;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin: 5px 0 25px;
+}
+
+.contact-visit-address i {
+    color: var(--contact-gold);
+
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+/* CTA BUTTONS */
+
+.contact-visit-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.contact-reserve-btn,
+.contact-event-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 12px 22px;
+
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.contact-reserve-btn {
+    background: var(--contact-gold);
+
+    border: 1px solid var(--contact-gold);
+
+    color: #211411;
+}
+
+.contact-reserve-btn:hover {
+    background: #D4B77B;
+    color: #211411;
+}
+
+.contact-event-btn {
+    background: transparent;
+
+    border: 1px solid var(--contact-gold);
+
+    color: var(--contact-gold);
+}
+
+.contact-event-btn:hover {
+    background: var(--contact-gold);
+    color: #211411;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .contact-hero {
+        min-height: 430px;
+    }
+
+    .contact-hero-content {
+        padding-top: 145px;
+        padding-bottom: 65px;
+    }
+
+    .contact-main-section {
+        padding: 55px 0;
+    }
+
+    .contact-info-content {
+        padding: 0;
+    }
+
+    .contact-visit-layout {
+        grid-template-columns: 50% 50%;
+    }
+
+    .contact-visit-content {
+        padding: 35px 25px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* HERO */
+
+    .contact-hero {
+        min-height: 440px;
+    }
+
+    .contact-hero-image {
+        object-position: 65% center;
+    }
+
+    .contact-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(71, 35, 43, 0.97) 0%,
+            rgba(71, 35, 43, 0.88) 45%,
+            rgba(71, 35, 43, 0.5) 100%
+        );
+    }
+
+    .contact-hero-content {
+        padding-top: 155px;
+        padding-bottom: 55px;
+    }
+
+    .contact-hero-title {
+        font-size: 31px;
+    }
+
+    .contact-hero-description {
+        font-size: 13px;
+    }
+
+    /* CONTACT MAIN */
+
+    .contact-main-section {
+        padding: 40px 0;
+    }
+
+    .contact-info-list {
+        gap: 22px;
+    }
+
+    .contact-form-card {
+        padding: 27px 20px;
+    }
+
+    .contact-section-title {
+        font-size: 28px;
+    }
+
+    .contact-section-description {
+        font-size: 13px;
+    }
+
+    /* VISIT SECTION */
+
+    .contact-visit-layout {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .contact-visit-image-wrapper {
+        width: 100%;
+        height: 275px;
+        min-height: 275px;
+    }
+
+    /* Fade Image Down */
+
+    .contact-visit-image-wrapper::after {
+        background: linear-gradient(
+            180deg,
+            transparent 40%,
+            rgba(71, 35, 43, 0.45) 75%,
+            #47232B 100%
+        );
+    }
+
+    .contact-visit-content {
+        width: 100%;
+        padding: 30px 22px 45px;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+
+    .contact-hero-title {
+        font-size: 27px;
+    }
+
+    .contact-form-card {
+        padding: 24px 16px;
+    }
+
+    .contact-visit-buttons {
+        width: 100%;
+    }
+
+    .contact-reserve-btn,
+    .contact-event-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   CONTACT INFORMATION - ICON HOVER EFFECT
+========================================== */
+
+.contact-info-icon {
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover Effect - Desktop */
+@media (hover: hover) {
+
+    .contact-info-card:hover .contact-info-icon {
+        transform: translateY(-5px) scale(1.05);
+
+        background-color: var(--antique-gold);
+        border-color: var(--antique-gold);
+        color: #47232B;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-info-card:hover .contact-info-icon i {
+        transform: scale(1.1);
+    }
+}
+
+/* Icon Animation */
+.contact-info-icon i {
+    transition: transform 0.3s ease;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-info-icon,
+    .contact-info-icon i {
+        transition: none;
+    }
+
+    .contact-info-card:hover .contact-info-icon,
+    .contact-info-card:hover .contact-info-icon i {
+        transform: none;
+    }
+}
+
+/* ==========================================*/
+
+
+
+/* ==========================================
+   MIN AYEYAR - COMPLETE MENU PAGE
+========================================== */
+
+.foodmenu-page {
+    --foodmenu-bg: #47232B;
+    --foodmenu-gold: #B99A5B;
+    --foodmenu-cream: #F6EFE3;
+
+    width: 100%;
+    background: var(--foodmenu-bg);
+    color: var(--foodmenu-cream);
+    overflow: hidden;
+}
+
+/* ==========================================
+   COMMON TYPOGRAPHY
+========================================== */
+
+.foodmenu-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+
+    color: var(--foodmenu-gold);
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.foodmenu-gold-line {
+    width: 65px;
+    height: 2px;
+    margin: 20px 0 25px;
+
+    background: var(--foodmenu-gold);
+}
+
+.foodmenu-section-title {
+    margin: 0;
+
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   SECTION 1 - HERO
+========================================== */
+
+.foodmenu-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 390px;
+
+    background:
+        radial-gradient(
+            ellipse at 82% 45%,
+            rgba(185, 154, 91, 0.13),
+            transparent 50%
+        ),
+        linear-gradient(
+            110deg,
+            #35171D 0%,
+            #47232B 55%,
+            #47232B 100%
+        );
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.2);
+}
+
+.foodmenu-hero-content {
+    max-width: 700px;
+    padding: 150px 0 65px;
+}
+
+.foodmenu-hero-title {
+    margin: 0;
+
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.foodmenu-hero-description {
+    max-width: 580px;
+    margin: 0;
+
+    color: #E6D8CC;
+
+    font-size: 15px;
+    line-height: 2.3;
+}
+
+/* ==========================================
+   SECTION 2 - INTRO
+========================================== */
+
+.foodmenu-intro {
+    padding: 65px 0 25px;
+    background: var(--foodmenu-bg);
+}
+
+.foodmenu-intro-description {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: #D8C6B9;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+/* ==========================================
+   SECTION 3 - CATEGORY FILTER
+========================================== */
+
+.foodmenu-category-section {
+    padding: 20px 0 30px;
+    background: var(--foodmenu-bg);
+}
+
+.foodmenu-category-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.foodmenu-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 10px 19px;
+
+    background: transparent;
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.55);
+
+    border-radius: 30px;
+
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* COUNT */
+
+.foodmenu-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 23px;
+    height: 23px;
+
+    padding: 0 5px;
+    border-radius: 50px;
+
+    background: rgba(185, 154, 91, 0.18);
+    color: inherit;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+}
+
+/* HOVER */
+
+.foodmenu-filter-btn:hover {
+    background: rgba(185, 154, 91, 0.14);
+    border-color: var(--foodmenu-gold);
+
+    color: var(--foodmenu-gold);
+    transform: translateY(-2px);
+}
+
+/* ACTIVE */
+
+.foodmenu-filter-btn.active,
+.foodmenu-filter-btn.active:hover {
+    background: var(--foodmenu-gold);
+    border-color: var(--foodmenu-gold);
+
+    color: #211411;
+    font-weight: 700;
+}
+
+.foodmenu-filter-btn.active
+.foodmenu-filter-count {
+    background: rgba(33, 20, 17, 0.15);
+}
+
+.foodmenu-filter-btn:focus-visible {
+    outline: 2px solid var(--foodmenu-cream);
+    outline-offset: 3px;
+}
+
+/* RESULTS */
+
+.foodmenu-result-count {
+    margin: 22px 0 0;
+
+    color: #CDB79D;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   SECTION 4 - FOOD GRID
+========================================== */
+
+.foodmenu-grid-section {
+    padding: 10px 0 70px;
+    background: var(--foodmenu-bg);
+}
+
+.foodmenu-grid-item[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   FOOD CARD
+========================================== */
+
+.foodmenu-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.24);
+
+    border-radius: 7px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.foodmenu-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--foodmenu-gold);
+
+    box-shadow: 0 12px 30px
+        rgba(0, 0, 0, 0.2);
+}
+
+/* FOOD IMAGE */
+
+.foodmenu-card-media {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+    background: #35171D;
+}
+
+.foodmenu-card-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.foodmenu-card:hover .foodmenu-card-image {
+    transform: scale(1.05);
+}
+
+/* PLACEHOLDER */
+
+.foodmenu-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(185, 154, 91, 0.12),
+            transparent 70%
+        ),
+        #35171D;
+
+    color: var(--foodmenu-gold);
+}
+
+.foodmenu-placeholder i {
+    font-size: 36px;
+    opacity: 0.7;
+}
+
+.foodmenu-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* SIGNATURE BADGE */
+
+.foodmenu-featured-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    padding: 7px 12px;
+
+    background: var(--foodmenu-gold);
+    color: #211411;
+
+    border-radius: 3px;
+
+    font-family: Georgia, serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.foodmenu-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 22px;
+}
+
+.foodmenu-card-category {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--foodmenu-gold);
+    font-size: 11px;
+}
+
+.foodmenu-card-title {
+    margin: 0 0 7px;
+
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.foodmenu-card-en {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #CDB79D;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+.foodmenu-card-description {
+    flex-grow: 1;
+
+    margin: 0 0 22px;
+
+    color: #E6D8CC;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* ==========================================
+   PRICE AREA
+========================================== */
+
+.foodmenu-card-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 17px;
+
+    border-top: 1px solid
+        rgba(185, 154, 91, 0.3);
+}
+
+.foodmenu-price-label {
+    color: #D8C6B9;
+    font-size: 12px;
+}
+
+.foodmenu-price-value {
+    color: var(--foodmenu-gold);
+
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.foodmenu-price-value small {
+    margin-left: 3px;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* ==========================================
+   SECTION 5 - MENU INFORMATION
+========================================== */
+
+.foodmenu-note-section {
+    padding: 0 0 65px;
+    background: var(--foodmenu-bg);
+}
+
+.foodmenu-note-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 25px 28px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.25);
+
+    border-radius: 5px;
+}
+
+.foodmenu-note-box > i {
+    margin-top: 6px;
+
+    color: var(--foodmenu-gold);
+    font-size: 22px;
+}
+
+.foodmenu-note-box h3 {
+    margin-bottom: 8px;
+
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.foodmenu-note-box p {
+    margin: 0;
+
+    color: #D8C6B9;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* ==========================================
+   SECTION 6 - RESERVATION CTA
+========================================== */
+
+.foodmenu-cta-section {
+    padding: 0 0 75px;
+    background: var(--foodmenu-bg);
+}
+
+.foodmenu-cta-box {
+    padding: 50px 25px;
+
+    border-top: 1px solid
+        rgba(185, 154, 91, 0.3);
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.3);
+}
+
+.foodmenu-cta-title {
+    color: var(--foodmenu-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.foodmenu-cta-box p {
+    margin-bottom: 25px;
+
+    color: #D8C6B9;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.foodmenu-cta-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.foodmenu-btn-gold,
+.foodmenu-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    padding: 13px 25px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.foodmenu-btn-gold {
+    background: var(--foodmenu-gold);
+    border: 1px solid var(--foodmenu-gold);
+    color: #211411;
+}
+
+.foodmenu-btn-gold:hover {
+    background: #D4B77B;
+    color: #211411;
+}
+
+.foodmenu-btn-outline {
+    background: transparent;
+    border: 1px solid var(--foodmenu-gold);
+    color: var(--foodmenu-gold);
+}
+
+.foodmenu-btn-outline:hover {
+    background: var(--foodmenu-gold);
+    color: #211411;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    .foodmenu-hero-content {
+        padding-top: 145px;
+        padding-bottom: 55px;
+    }
+
+    .foodmenu-card-body {
+        padding: 20px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    .foodmenu-hero {
+        min-height: 350px;
+    }
+
+    .foodmenu-hero-content {
+        padding-top: 140px;
+        padding-bottom: 55px;
+    }
+
+    .foodmenu-hero-title {
+        font-size: 29px;
+    }
+
+    .foodmenu-hero-description {
+        font-size: 13px;
+    }
+
+    .foodmenu-intro {
+        padding: 40px 0 15px;
+    }
+
+    .foodmenu-section-title {
+        font-size: 28px;
+    }
+
+    .foodmenu-intro-description {
+        font-size: 13px;
+    }
+
+    /* CATEGORY HORIZONTAL SCROLL */
+
+    .foodmenu-category-bar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        overflow-x: auto;
+
+        padding: 5px 0 15px;
+
+        scrollbar-width: thin;
+        scrollbar-color:
+            var(--foodmenu-gold)
+            var(--foodmenu-bg);
+    }
+
+    .foodmenu-filter-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+
+    .foodmenu-category-section {
+        padding: 12px 0 20px;
+    }
+
+    .foodmenu-card-title {
+        font-size: 21px;
+    }
+
+    .foodmenu-grid-section {
+        padding-bottom: 45px;
+    }
+
+    .foodmenu-cta-box {
+        padding: 35px 15px;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    .foodmenu-card-body {
+        padding: 19px;
+    }
+
+    .foodmenu-price-value {
+        font-size: 19px;
+    }
+
+    .foodmenu-note-box {
+        padding: 20px 16px;
+    }
+
+    .foodmenu-cta-buttons {
+        flex-direction: column;
+    }
+
+    .foodmenu-btn-gold,
+    .foodmenu-btn-outline {
+        width: 100%;
+    }
+
+}
+
+
+
+/* ==========================================*/
+
+
+/* ==========================================
+   MIN AYEYAR - PRIVATE EVENT PAGE
+========================================== */
+
+.privateevent-page {
+    --event-bg: #47232B;
+    --event-gold: #B99A5B;
+    --event-cream: #F6EFE3;
+
+    background: var(--event-bg);
+    color: var(--event-cream);
+    overflow: hidden;
+}
+
+.privateevent-page,
+.privateevent-page input,
+.privateevent-page select,
+.privateevent-page textarea,
+.privateevent-page button {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+}
+
+/* ==========================================
+   COMMON ELEMENTS
+========================================== */
+
+.privateevent-eyebrow {
+    display: block;
+    margin-bottom: 18px;
+
+    color: var(--event-gold);
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.privateevent-gold-line {
+    width: 65px;
+    height: 2px;
+
+    margin: 22px 0;
+    background: var(--event-gold);
+}
+
+.privateevent-section-title {
+    max-width: 760px;
+    margin: 0 auto;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(29px, 3.5vw, 43px);
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.privateevent-section-description {
+    max-width: 680px;
+    margin: 0 auto;
+
+    color: #E1D1C4;
+    font-size: 14px;
+    line-height: 2.4;
+}
+
+/* ==========================================
+   COMMON BUTTONS
+========================================== */
+
+.privateevent-btn-gold,
+.privateevent-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    padding: 15px 26px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.privateevent-btn-gold {
+    background: var(--event-gold);
+    border: 1px solid var(--event-gold);
+    color: #241713;
+}
+
+.privateevent-btn-gold:hover {
+    background: #D7B97C;
+    border-color: #D7B97C;
+    color: #241713;
+    transform: translateY(-2px);
+}
+
+.privateevent-btn-outline {
+    background: transparent;
+    border: 1px solid var(--event-gold);
+    color: var(--event-gold);
+}
+
+.privateevent-btn-outline:hover {
+    background: var(--event-gold);
+    color: #241713;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   SECTION 1 - HERO WITH IMAGE
+========================================== */
+
+.privateevent-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 620px;
+
+    background: var(--event-bg);
+
+    overflow: hidden;
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.18);
+}
+
+/* RIGHT SIDE HERO IMAGE */
+
+.privateevent-hero-image {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 68%;
+    height: 100%;
+
+    z-index: 0;
+    overflow: hidden;
+}
+
+.privateevent-hero-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* SEAMLESS BURGUNDY GRADIENT */
+
+.privateevent-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            0deg,
+            #47232B 0%,
+            rgba(71, 35, 43, 0) 22%
+        ),
+        linear-gradient(
+            90deg,
+            #47232B 0%,
+            #47232B 24%,
+            rgba(71, 35, 43, 0.98) 34%,
+            rgba(71, 35, 43, 0.88) 43%,
+            rgba(71, 35, 43, 0.58) 57%,
+            rgba(71, 35, 43, 0.14) 79%,
+            rgba(71, 35, 43, 0.02) 100%
+        );
+}
+
+/* HERO CONTAINER */
+
+.privateevent-hero > .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* HERO CONTENT */
+
+.privateevent-hero-content {
+    position: relative;
+
+    max-width: 700px;
+    padding: 170px 0 100px;
+}
+
+.privateevent-hero-title {
+    margin: 0;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 700;
+    line-height: 1.85;
+}
+
+.privateevent-hero-title span {
+    display: block;
+    color: var(--event-gold);
+}
+
+.privateevent-hero-description {
+    max-width: 560px;
+
+    margin: 0 0 30px;
+
+    color: #E2D4C7;
+
+    font-size: 15px;
+    line-height: 2.5;
+}
+
+/* ==========================================
+   SECTION 2 - INTRODUCTION
+========================================== */
+
+.privateevent-intro {
+    padding: 90px 0 40px;
+    background: var(--event-bg);
+}
+
+.privateevent-intro .privateevent-gold-line {
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   SECTION 3 - EVENT TYPES
+========================================== */
+
+.privateevent-types {
+    padding: 30px 0 100px;
+    background: var(--event-bg);
+}
+
+.privateevent-type-card {
+    position: relative;
+
+    height: 100%;
+    padding: 35px 25px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.24);
+
+    border-radius: 6px;
+
+    transition:
+        transform 0.35s ease,
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.privateevent-type-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--event-gold);
+    background: rgba(185, 154, 91, 0.065);
+
+    box-shadow: 0 15px 35px
+        rgba(0, 0, 0, 0.12);
+}
+
+/* EVENT TYPE ICON */
+
+.privateevent-type-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 30px;
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.5);
+
+    border-radius: 50%;
+
+    color: var(--event-gold);
+    font-size: 24px;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.privateevent-type-card:hover
+.privateevent-type-icon {
+    background: var(--event-gold);
+    color: #241713;
+}
+
+/* CARD NUMBER */
+
+.privateevent-card-number {
+    position: absolute;
+
+    top: 28px;
+    right: 24px;
+
+    color: rgba(185, 154, 91, 0.35);
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+/* CARD HEADING */
+
+.privateevent-type-card h3 {
+    margin: 0 0 8px;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+/* ENGLISH NAME */
+
+.privateevent-type-en {
+    display: block;
+    margin-bottom: 20px;
+
+    color: var(--event-gold);
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+/* CARD DESCRIPTION */
+
+.privateevent-type-card p {
+    margin: 0;
+
+    color: #D9C6B9;
+
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* ==========================================
+   SECTION 4 - BOOKING PROCESS
+========================================== */
+
+.privateevent-process {
+    padding: 90px 0 100px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #3B1C24 0%,
+            #47232B 100%
+        );
+
+    border-top: 1px solid
+        rgba(185, 154, 91, 0.14);
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.14);
+}
+
+.privateevent-process-item {
+    height: 100%;
+    padding: 28px 20px;
+
+    text-align: center;
+}
+
+/* PROCESS NUMBER */
+
+.privateevent-process-number {
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: var(--event-gold);
+
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+}
+
+/* PROCESS TITLE */
+
+.privateevent-process-item h3 {
+    margin-bottom: 15px;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+/* PROCESS DESCRIPTION */
+
+.privateevent-process-item p {
+    max-width: 320px;
+    margin: 0 auto;
+
+    color: #D9C6B9;
+
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* ==========================================
+   SECTION 5 - EVENT BOOKING
+========================================== */
+
+.privateevent-booking {
+    padding: 110px 0;
+    background: var(--event-bg);
+}
+
+.privateevent-booking-info {
+    padding-top: 30px;
+}
+
+/* BOOKING TITLE */
+
+.privateevent-booking-title {
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(29px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+/* BOOKING DESCRIPTION */
+
+.privateevent-booking-info > p {
+    color: #E0D0C3;
+
+    font-size: 14px;
+    line-height: 2.4;
+}
+
+/* ==========================================
+   BOOKING INFORMATION LIST
+========================================== */
+
+.privateevent-info-list {
+    margin-top: 45px;
+}
+
+.privateevent-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.2);
+}
+
+.privateevent-info-item > i {
+    width: 36px;
+    min-width: 36px;
+
+    margin-top: 5px;
+
+    color: var(--event-gold);
+    font-size: 22px;
+}
+
+.privateevent-info-item strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--event-cream);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.privateevent-info-item span {
+    display: block;
+
+    color: #D7C6B7;
+
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+/* ==========================================
+   BOOKING FORM CARD
+========================================== */
+
+.privateevent-form-card {
+    padding: 42px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.32);
+
+    border-radius: 8px;
+
+    box-shadow: 0 18px 45px
+        rgba(0, 0, 0, 0.12);
+}
+
+/* FORM HEADER */
+
+.privateevent-form-header {
+    margin-bottom: 35px;
+}
+
+.privateevent-form-header h3 {
+    margin-bottom: 12px;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.privateevent-form-header p {
+    margin: 0;
+
+    color: #D5C2B3;
+
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+/* ==========================================
+   FORM LABELS
+========================================== */
+
+.privateevent-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--event-cream);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.privateevent-label > span {
+    color: var(--event-gold);
+}
+
+.privateevent-label .privateevent-optional {
+    font-weight: 400;
+    color: #BDAA9D;
+}
+
+/* ==========================================
+   FORM INPUTS
+========================================== */
+
+.privateevent-input {
+    display: block;
+
+    width: 100%;
+    min-height: 50px;
+
+    padding: 13px 15px;
+
+    background: #392027;
+
+    color: var(--event-cream);
+
+    border: 1px solid
+        rgba(185, 154, 91, 0.32);
+
+    border-radius: 4px;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.privateevent-input::placeholder {
+    color: #A99091;
+    opacity: 1;
+}
+
+.privateevent-input:focus {
+    background: #392027;
+
+    color: var(--event-cream);
+
+    border-color: var(--event-gold);
+
+    box-shadow: 0 0 0 3px
+        rgba(185, 154, 91, 0.1);
+}
+
+.privateevent-input option {
+    background: #392027;
+    color: var(--event-cream);
+}
+
+/* DATE AND TIME PICKER */
+
+.privateevent-input[type="date"],
+.privateevent-input[type="time"] {
+    color-scheme: dark;
+}
+
+/* TEXTAREA */
+
+.privateevent-textarea {
+    resize: vertical;
+    min-height: 135px;
+}
+
+/* FORM DIVIDER */
+
+.privateevent-form-divider {
+    margin-top: 5px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.28);
+
+    color: var(--event-gold);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   VALIDATION ERROR
+========================================== */
+
+.privateevent-error {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #F0A5A5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.privateevent-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    width: 100%;
+    padding: 16px 25px;
+
+    background: var(--event-gold);
+
+    border: 1px solid var(--event-gold);
+    border-radius: 4px;
+
+    color: #241713;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.privateevent-submit-btn:hover:not(:disabled) {
+    background: #D7B97C;
+    transform: translateY(-2px);
+}
+
+.privateevent-submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* DISCLAIMER */
+
+.privateevent-form-disclaimer {
+    margin: 15px 0 0;
+
+    color: #CBB7A9;
+
+    font-size: 11px;
+    line-height: 2.2;
+    text-align: center;
+}
+
+/* ==========================================
+   SECTION 6 - FINAL CTA
+========================================== */
+
+.privateevent-final {
+    padding: 0 0 90px;
+    background: var(--event-bg);
+}
+
+.privateevent-final-box {
+    padding: 65px 25px;
+
+    border-top: 1px solid
+        rgba(185, 154, 91, 0.32);
+
+    border-bottom: 1px solid
+        rgba(185, 154, 91, 0.32);
+}
+
+.privateevent-final-box h2 {
+    max-width: 730px;
+
+    margin: 0 auto 20px;
+
+    color: var(--event-cream);
+
+    font-family: 'Noto Serif Myanmar', serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.privateevent-final-box p {
+    max-width: 650px;
+
+    margin: 0 auto 28px;
+
+    color: #D9C6B9;
+
+    font-size: 14px;
+    line-height: 2.3;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 991.98px) {
+
+    /* HERO */
+
+    .privateevent-hero {
+        min-height: 540px;
+    }
+
+    .privateevent-hero-image {
+        width: 82%;
+    }
+
+    .privateevent-hero-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                #47232B 0%,
+                rgba(71, 35, 43, 0) 25%
+            ),
+            linear-gradient(
+                90deg,
+                #47232B 0%,
+                rgba(71, 35, 43, 0.98) 26%,
+                rgba(71, 35, 43, 0.82) 48%,
+                rgba(71, 35, 43, 0.4) 80%,
+                rgba(71, 35, 43, 0.15) 100%
+            );
+    }
+
+    .privateevent-hero-content {
+        max-width: 630px;
+        padding: 155px 0 75px;
+    }
+
+    /* EVENT TYPES */
+
+    .privateevent-types {
+        padding-bottom: 70px;
+    }
+
+    /* BOOKING */
+
+    .privateevent-booking {
+        padding: 80px 0;
+    }
+
+    .privateevent-booking-info {
+        padding-top: 0;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* HERO */
+
+    .privateevent-hero {
+        min-height: 540px;
+        align-items: center;
+    }
+
+    .privateevent-hero-image {
+        top: 0;
+        right: 0;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    .privateevent-hero-image img {
+        object-position: 65% center;
+    }
+
+    /* MOBILE VERTICAL GRADIENT */
+
+    .privateevent-hero-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(71, 35, 43, 0.78) 0%,
+                rgba(71, 35, 43, 0.82) 25%,
+                rgba(71, 35, 43, 0.9) 60%,
+                #47232B 100%
+            );
+    }
+
+    .privateevent-hero-content {
+        max-width: 100%;
+
+        padding: 145px 0 70px;
+    }
+
+    .privateevent-hero-title {
+        font-size: 29px;
+    }
+
+    .privateevent-hero-description {
+        max-width: 100%;
+
+        font-size: 13px;
+        line-height: 2.4;
+    }
+
+    /* INTRO */
+
+    .privateevent-intro {
+        padding: 60px 0 25px;
+    }
+
+    .privateevent-section-title {
+        font-size: 29px;
+    }
+
+    .privateevent-section-description {
+        font-size: 13px;
+    }
+
+    /* EVENT TYPES */
+
+    .privateevent-types {
+        padding: 15px 0 65px;
+    }
+
+    .privateevent-type-card {
+        padding: 28px 24px;
+    }
+
+    /* PROCESS */
+
+    .privateevent-process {
+        padding: 60px 0;
+    }
+
+    .privateevent-process-item {
+        padding: 15px;
+    }
+
+    /* BOOKING */
+
+    .privateevent-booking {
+        padding: 65px 0;
+    }
+
+    .privateevent-booking-title {
+        font-size: 29px;
+    }
+
+    .privateevent-info-list {
+        margin-top: 25px;
+    }
+
+    /* FORM */
+
+    .privateevent-form-card {
+        padding: 28px 22px;
+    }
+
+    .privateevent-form-header h3 {
+        font-size: 23px;
+    }
+
+    /* FINAL CTA */
+
+    .privateevent-final {
+        padding-bottom: 55px;
+    }
+
+    .privateevent-final-box {
+        padding: 45px 15px;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 575.98px) {
+
+    .privateevent-hero {
+        min-height: 550px;
+    }
+
+    .privateevent-hero-title {
+        font-size: 27px;
+    }
+
+    .privateevent-btn-gold,
+    .privateevent-btn-outline {
+        width: 100%;
+    }
+
+    .privateevent-form-card {
+        padding: 25px 17px;
+    }
+
+    .privateevent-input {
+        font-size: 14px;
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .privateevent-page .privateevent-btn-gold,
+    .privateevent-page .privateevent-btn-outline,
+    .privateevent-type-card,
+    .privateevent-type-icon,
+    .privateevent-submit-btn {
+        transition: none;
+    }
+
+}
+
+
+
+/* ==========================================
+   PRIVATE EVENT - BOOKING FEEDBACK
+========================================== */
+
+.privateevent-success-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 24px;
+    margin-bottom: 30px;
+
+    background: rgba(185, 154, 91, 0.1);
+    border: 1px solid #B99A5B;
+    border-radius: 6px;
+
+    color: #F6EFE3;
+}
+
+.privateevent-success-message > i {
+    margin-top: 5px;
+    color: #B99A5B;
+    font-size: 24px;
+}
+
+.privateevent-success-message strong {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #B99A5B;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.privateevent-success-message p {
+    color: #E5D8CD;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.privateevent-success-message .privateevent-reference {
+    color: #F6EFE3;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.privateevent-error-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 18px 20px;
+    margin-bottom: 25px;
+
+    background: rgba(180, 62, 62, 0.12);
+    border: 1px solid rgba(240, 165, 165, 0.55);
+    border-radius: 6px;
+
+    color: #F0A5A5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.privateevent-error-summary i {
+    margin-top: 4px;
+    font-size: 18px;
+}
+
+
+/* ==========================================*/
