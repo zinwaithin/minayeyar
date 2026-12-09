@@ -24,9 +24,10 @@ Route::view('/', 'front.index')
 Route::view('/about', 'front.about')
     ->name('about');
 
-Route::view('/menu', 'front.menu', [
-    'pageTitle' => 'အစားအသောက်များ',
-])->name('menu');
+Route::get(
+    '/menu',
+    [\App\Http\Controllers\MenuController::class, 'index']
+)->name('menu');
 
 Route::view('/experience', 'front.experience', [
     'pageTitle' => 'စားသောက်မှုအတွေ့အကြုံ',
@@ -175,3 +176,5 @@ Route::middleware([EnsureAdmin::class])
         ])->name('logout');
 
     });
+
+    require __DIR__ . '/menu_admin.php';

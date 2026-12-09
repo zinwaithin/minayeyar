@@ -284,6 +284,11 @@
 
             </a>
 
+            <a href="{{ route('admin.menu-items.index') }}">
+                <i class="fa-solid fa-utensils"></i>
+                Menu Management
+            </a>
+
         </nav>
 
         <!-- LOGOUT -->
